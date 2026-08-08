@@ -1,0 +1,72 @@
+#topMenuBtns{
+    position: absolute;
+    right: 20px;
+}
+.topMenuBtn{
+    border: none;
+    outline: none;
+    background: transparent;
+    margin: 0 5px;
+    color: #4e73df;
+    -webkit-app-region: no-drag;
+}
+#topMenu{
+    -webkit-user-select: none;
+    -webkit-app-region: drag;
+}
+#sidebarToggleTop{
+    -webkit-app-region: no-drag;  
+}
+#dateSelector{
+    position: absolute;
+    left:45%;
+    width: 160px;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#inputGroup{
+    width: 30%;
+}
+.dropMenu ul{
+    display: none;
+}
+.dropMenu:hover ul{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    list-style-type: none;
+}
+.sub-menu li{
+    color: black;
+}
+.form-info-controler{
+    margin: 0 10px;
+    border-radius: 0.35rem;
+    border: 1px solid #d1d3e2;
+}
+.form-input-controler{
+    border-radius: 0.35rem;
+    border: 1px solid #d1d3e2;
+}
+#tableDevis,#tableFaF,#tableFac, #tableCommande{
+    height: 500px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+#tableDevis th, #tableFaF th, #tableFac th, #tableCommande th{
+    position: sticky;
+    top: 0;
+    background-color: #f2f2f2;
+}
+#totalDevis, #totalFaF, #totalFac, #totalCommande{
+    height: 50px;
+    width: 100%;
+    padding: 0 10px;
+    font-weight: bold;
+    display: flex;
+    justify-content:right;
+    align-items: center;
+}
+

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Custom fonts for this template-->
+    <link href="../vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+
+    <!-- Custom styles for this template-->
+    <link href="../css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="../css/custom.css" rel="stylesheet">
+</head>
+
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <!-- Sidebar - Brand -->
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="../index.html">
+                <div class="sidebar-brand-icon rotate-n-15">
+                    <i class="fas fa-laugh-wink"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">BizApp</div>
+            </a>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider my-0">
+
+            <!-- Nav Item - Dashboard -->
+            <li class="nav-item">
+                <a class="nav-link" href="../index.html">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>Dashboard</span></a>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Heading -->
+            <div class="sidebar-heading">
+                Pages
+            </div>
+            <!-- Nav Item - Facturation client -->
+            <li id="client" class="nav-item dropMenu">
+                <div class="nav-link" href="livres.html">
+                    <i class="fas fa-fw fa-chart-area"></i>
+                    <span>Client</span></div>
+                    <ul class="sub-menu">
+                        <li id="devis">
+                            <a class="nav-link" href="devis.html">
+                                <i class="fas fa-fw fa-file-invoice"></i>
+                                <span>Devis</span></a>
+                        </li>
+                        <li id="facture">
+                            <a class="nav-link" href="fact_client.html">
+                                <i class="fas fa-fw fa-file-invoice"></i>
+                                <span>Facture</span></a>
+                        </li>
+                    </ul>
+            </li>
+            <!-- Nav Item - Achats -->
+            <li id="achat" class="nav-item dropMenu">
+                <div class="nav-link menu">
+                    <i class="fas fa-fw fa-chart-area"></i>
+                    <span>Achats</span></div>
+                    <ul class="sub-menu">
+                        <li id="devis">
+                            <a class="nav-link" href="commande.html">
+                                <i class="fas fa-fw fa-file"></i>
+                                <span>Bon de Commande</span></a>
+                        </li>
+                        <li id="facture">
+                            <a class="nav-link" href="fact_fournisseur.html">
+                                <i class="fas fa-fw fa-file"></i>
+                                <span>Facture Fournisseur</span></a>
+                        </li>
+                    </ul>
+            </li>
+            <!-- Nav Item - Stock -->
+            <li id="stock" class="nav-item dropMenu">
+                <div class="nav-link menu">
+                    <i class="fas fa-fw fa-chart-area"></i>
+                    <span>Gestion Stock</span></div>
+                    <ul class="sub-menu">
+                        <li id="articles">
+                            <a class="nav-link" href="articles.html">
+                                <i class="fas fa-light fa-list"></i>
+                                <span>Liste des articles</span></a>
+                        </li>
+                        <li id="inventaire">
+                            <a class="nav-link" href="inventaire.html">
+                                <i class="fas fa-regular fa-box"></i>
+                                <span>Livre inventaire</span></a>
+                        </li>
+                    </ul>
+            </li>
+            <!-- Nav Item - Livres comptes -->
+            <li id="livreComptes" class="nav-item">
+                <a class="nav-link" href="livres.html">
+                    <i class="fas fa-fw fa-chart-area"></i>
+                    <span>Livres de comptes</span></a>
+            </li>
+            <!-- Divider -->
+            <hr class="sidebar-divider d-none d-md-block">
+
+        </ul>
+        <!-- End of Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content">
+
+                <!-- Topbar -->
+                <nav 
+                    id = "topMenu"
+                    class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                <!-- My top menu action buttons -->
+                    <ul class="nav" id="topMenuBtns">
+                        <li>
+                            <button id="reduceBtn" class="topMenuBtn">&#128469;&#xFE0E;</button>
+                        </li>
+                        <li>
+                            <button id="sizeBtn" class="topMenuBtn">&#128470;&#xFE0E;</button>
+                        </li>
+                        <li>
+                            <button id="closeBtn" class="topMenuBtn">&#128473;&#xFE0E;</button>
+                        </li>
+                    </ul>
+                </nav>
+                <!-- End of Topbar -->
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid">
+
+                    <!-- Page Heading -->
+                    <h1 class="h3 mb-4 text-gray-800">Liste des factures clients</h1>
+                    <div id="inputGroup" class="input-group input-group-sm mb-3">
+                        <span class="input-group" >Date</span>
+                        <input type="month" id="inputMonth"  class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm">
+                      </div>
+                    <button id="addDevis" 
+                    class="btn btn-primary float-right"
+                    data-toggle="modal"
+                    data-target="#facModal">+ Nouveau</button>
+                    <!-- Début Modal -->
+                    <div 
+                     class=" modal fade"
+                     tabindex="-1" 
+                     role="dialog"
+                     id="facModal"
+                     aria-hidden="false">
+                        <div class="modal-dialog  modal-dialog-centered modal-lg">
+                          <div class="modal-content">
+                            <div class="modal-header">
+                              <h5 class="modal-title" id="myModalLabel">Saisir une facture client</h5>
+                              <button type="button" id="closeModalFac" class="btn-close" data-dismiss="modal" aria-label="Close">&#128473;&#xFE0E;</button>
+                            </div>
+                            <div id="areaInfos" class="modal-body col-lg-12 txtGrey">
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text" id="labelDate">Date</span>
+                                    <input type="date"  id="modalDate" class="form-info-controler" aria-label="labelDate" aria-describedby="labelDate" style="width:30%; margin-right: auto;">
+                                    <span class="input-group-text" id="labelNumFacture">Num Facture</span>
+                                    <input type="number" id="numFac" class="form-info-controler " aria-label="labelNumFacture" aria-describedby="labelNumFacture" style="width:10%">
+                                </div>
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text" id="labelNameFac">Client</span>
+                                    <input type="text" id="nomClient" class="form-info-controler" placeholder="nom" aria-label="labelName" aria-describedby="labelName">
+                                </div>
+                                <div class="input-group mb-3" style="display: flex; justify-content: space-between">
+                                    <input type="text" class="form-input-controler" id="refArticle" placeholder="Ref" aria-label="Ref" aria-describedby="labelRef" style="width:15%">
+                                    <input type="text" class="form-input-controler" id="desArticle" placeholder="Designation" aria-label="Designation" aria-describedby="labelDes" style="width:45%">
+                                    <input type="text" class="form-input-controler" id="qtyArticle" placeholder="Qty" aria-label="Qty" aria-describedby="labelQty" style="width:10%">
+                                    <input type="text" class="form-input-controler" id="prixArticle" placeholder="Prix" aria-label="Prix" aria-describedby="labelPrix" style="width:15%">
+                                    <input type="button" class="btn btn-primary" id="validateItem" value="Valider" style="width:10%">
+                                </div>
+                                <div id="tableFac" >
+                                    <table class="table">
+                                        <thead>
+                                          <tr>
+                                            <th scope="col" style="width:15%">Ref</th>
+                                            <th scope="col" style="width:45%">Designation</th>
+                                            <th scope="col" style="width:10%">Qty</th>
+                                            <th scope="col" style="width:15%">Prix</th>
+                                            <th scope="col" style="width:10%">Action</th>
+                                          </tr>
+                                        </thead>
+                                        <tbody id="tableBodyFac">
+                                        </tbody>
+                                      </table>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                              <span id="totalFac"></span>
+                              <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+                              <button type="button" class="btn btn-primary" id="btnSaveFac" data-dismiss="modal">Enregistrer</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    <!-- Fin Modal -->
+                    <!-- Tableau registre -->
+                     <table class="table table-striped" id="tableListFac">
+                        <h4>Registre</h4>
+                        <hr/>
+                        <thead>
+                            <tr>
+                              <th><i class="fa fa-calendar"></i> Date</th>
+                              <th> N°</th>
+                              <th><i class="fa fa-tag"></i> Client</th>
+                              <th><i class="fa fa-euro-sign"></i> Montant</th>
+                              <th><i class="fa fa-pen"></i> Action</th>
+                            </tr>
+                          </thead>
+                          <tbody id="tableBodyListFac">
+                            <tr>
+                            </tr>
+                          </tbody>
+                     </table>
+                     <button id="exportPdf" 
+                    class="btn btn-primary float-right">Exporter en PDF</button>
+                </div>
+                <!-- /.container-fluid -->
+
+            </div>
+            <!-- End of Main Content -->
+
+            <!-- Footer -->
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Copyright &copy;</span>
+                    </div>
+                </div>
+            </footer>
+            <!-- End of Footer -->
+
+        </div>
+        <!-- End of Content Wrapper -->
+
+    </div>
+    <!-- End of Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Fix JQuery-->
+    <script>
+        window.$ = window.jQuery = require("../vendor/jquery/jquery.min.js")
+    </script>
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="../vendor/jquery/jquery.min.js"></script>
+    <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript-->
+    <script src="../vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="../js/sb-admin-2.min.js"></script>
+
+    <!-- Custom scripts by myself-->
+    <script src="../js/app.js"></script>
+    <script src="../js/fact_client.js"></script>
+    <!-- Page level plugins 
+    <script src="../vendor/chart.js/Chart.min.js"></script>
+    -->
+    <!-- Page level custom scripts 
+    <script src="../js/demo/chart-area-demo.js"></script>
+    <script src="../js/demo/chart-pie-demo.js"></script>
+    -->
+    <!-- Page level plugins 
+    <script src="../vendor/datatables/jquery.dataTables.min.js"></script>
+    <script src="../vendor/datatables/dataTables.bootstrap4.min.js"></script>
+    -->
+    <!-- Page level custom scripts 
+    <script src="../js/demo/datatables-demo.js"></script>
+    -->
+</body>
+
+</html>
